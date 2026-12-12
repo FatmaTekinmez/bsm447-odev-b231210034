@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -11,9 +11,53 @@ import {
   StyleSheet,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+// Telefon hafızasında verileri tutacağımız anahtar isim
+const STORAGE_KEY = '@kaydedilen_kitaplar';
 
 export default function DetailScreen({ route }) {
   const { kitap } = route.params || {};
+  const [kayitliMi, setKayitliMi] = useState(false);
+
+  // Ekran açıldığında bu kitabın daha önce kaydedilip kaydedilmediğini kontrol et
+  useEffect(() => {
+    const kayitDurumunuKontrolEt = async () => {
+      if (!kitap) return;
+      try {
+        const mevcutVeri = await AsyncStorage.getItem(STORAGE_KEY);
+        const liste = mevcutVeri ? JSON.parse(mevcutVeri) : [];
+        const varMi = liste.some((item) => item.collectionId === kitap.collectionId);
+        setKayitliMi(varMi);
+      } catch (error) {
+        console.log('Okuma hatası:', error);
+      }
+    };
+
+    kayitDurumunuKontrolEt();
+  }, [kitap]);
+
+  // Kaydet / Kaydedilenlerden Çıkar düğmesine basıldığında çalışır
+  const kaydetmeDurumuDegistir = async () => {
+    try {
+      const mevcutVeri = await AsyncStorage.getItem(STORAGE_KEY);
+      let liste = mevcutVeri ? JSON.parse(mevcutVeri) : [];
+
+      if (kayitliMi) {
+        // Zaten kayıtlıysa listeden çıkar
+        liste = liste.filter((item) => item.collectionId !== kitap.collectionId);
+        await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(liste));
+        setKayitliMi(false);
+      } else {
+        // Kayıtlı değilse listeye ekle
+        liste.push(kitap);
+        await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(liste));
+        setKayitliMi(true);
+      }
+    } catch (error) {
+      Alert.alert('Hata', 'İşlem sırasında bir sorun oluştu.');
+    }
+  };
 
   if (!kitap) {
     return (
@@ -50,7 +94,6 @@ export default function DetailScreen({ route }) {
     }
   };
 
-  // Öndeki net kapak için 300x300, arkadaki bulanık kapak için 100x100 URL kullanıyoruz
   const buyukKapakUrl = kitap.artworkUrl100
     ? kitap.artworkUrl100.replace('100x100bb', '300x300bb')
     : null;
@@ -62,7 +105,6 @@ export default function DetailScreen({ route }) {
       style={styles.arkaPlanResim}
       blurRadius={15}
     >
-      {/* Yazıların ve kartların her kapak renginde net okunması için hafif saydam katman */}
       <View style={styles.saydamKatman}>
         <ScrollView contentContainerStyle={styles.container}>
           {/* Üst Kapak ve Başlık Alanı */}
@@ -96,10 +138,29 @@ export default function DetailScreen({ route }) {
             </View>
           </View>
 
+          {/* Kaydet / Kaydedilenlerden Çıkar Düğmesi (5. Gün Eklentisi) */}
+          <TouchableOpacity
+            style={[
+              styles.kaydetButton,
+              kayitliMi ? styles.cikarButton : styles.ekleButton,
+            ]}
+            onPress={kaydetmeDurumuDegistir}
+          >
+            <Ionicons
+              name={kayitliMi ? 'bookmark' : 'bookmark-outline'}
+              size={20}
+              color="#FFFFFF"
+              style={{ marginRight: 8 }}
+            />
+            <Text style={styles.butonMetni}>
+              {kayitliMi ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
+            </Text>
+          </TouchableOpacity>
+
           {/* Apple Podcasts'ta Aç Düğmesi */}
           <TouchableOpacity style={styles.appleButton} onPress={baglantiyiAc}>
             <Ionicons name="open-outline" size={20} color="#FFFFFF" style={{ marginRight: 8 }} />
-            <Text style={styles.appleButtonText}>Apple Podcasts'ta aç</Text>
+            <Text style={styles.butonMetni}>Apple Podcasts'ta aç</Text>
           </TouchableOpacity>
         </ScrollView>
       </View>
@@ -114,7 +175,7 @@ const styles = StyleSheet.create({
   },
   saydamKatman: {
     flex: 1,
-    backgroundColor: 'rgba(54, 31, 56, 0.45)', // Kapak rengini koruyup kontrast sağlar
+    backgroundColor: 'rgba(15, 23, 42, 0.45)',
   },
   container: {
     padding: 16,
@@ -147,14 +208,15 @@ const styles = StyleSheet.create({
   yazarAdi: {
     fontSize: 15,
     fontWeight: '600',
+    fontStyle: 'italic',
     color: '#E2E8F0',
     textAlign: 'center',
   },
   bilgiKarti: {
-    //backgroundColor: '#2c2525', // Hafif şeffaf beyaz kart
-    borderRadius: 20,
+    backgroundColor: 'rgba(255, 255, 255, 0.92)',
+    borderRadius: 14,
     padding: 16,
-    marginBottom: 20,
+    marginBottom: 16,
   },
   bilgiSatiri: {
     flexDirection: 'row',
@@ -164,21 +226,31 @@ const styles = StyleSheet.create({
   },
   etiket: {
     fontSize: 15,
-    color: '#f5f8fb',
-    fontWeight: 'bold',
-    fontStyle: 'italic',
-    
-   
+    color: '#475569',
+    fontWeight: '600',
   },
   deger: {
     fontSize: 15,
-    color: '#f8f9fa',
-   // fontWeight: 'bold',
-   
+    color: '#0F172A',
+    fontWeight: 'bold',
   },
   ayrac: {
     height: 1,
     backgroundColor: '#E2E8F0',
+  },
+  kaydetButton: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 14,
+    borderRadius: 12,
+    marginBottom: 10,
+  },
+  ekleButton: {
+    backgroundColor: '#059669', // Yeşil: Kaydet
+  },
+  cikarButton: {
+    backgroundColor: '#DC2626', // Kırmızı: Kaydedilenlerden çıkar
   },
   appleButton: {
     backgroundColor: '#2563EB',
@@ -188,7 +260,7 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     borderRadius: 12,
   },
-  appleButtonText: {
+  butonMetni: {
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: 'bold',
