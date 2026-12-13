@@ -149,6 +149,11 @@ export default function ListScreen({ navigation }) {
         keyExtractor={(item) => item.collectionId.toString()}
         renderItem={kitapSatiriCiz}
         contentContainerStyle={styles.listeIcerik}
+        ListEmptyComponent={
+          <Text style={styles.bosSonucMetni}>
+            Aramanıza uygun sesli kitap bulunamadı.
+          </Text>
+        }
       />
     </View>
   );
@@ -280,5 +285,11 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
     borderRadius: 6,
     overflow: 'hidden',
+  },
+  bosSonucMetni: {
+    textAlign: 'center',
+    marginTop: 40,
+    fontSize: 15,
+    color: '#64748B',
   },
 });
