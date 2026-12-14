@@ -11,8 +11,16 @@
       "resizeMode": "contain",
       "backgroundColor": "#2563EB"
     },
+    "web": {
+      "favicon": "./assets/icon.png"
+    },
     "android": {
       "package": "com.fatmatekinmez.masalkosesi"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "7b6e2845-5eab-4460-8266-a4f26c070866"
+      }
     }
   }
 }
