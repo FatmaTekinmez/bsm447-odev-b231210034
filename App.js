@@ -31,12 +31,12 @@ function AltSekmeler() {
       <Tab.Screen
         name="Liste"
         component={ListeScreen}
-        options={{ title: 'Çocuk Sesli Kitapları' }}
+        options={{ title: 'Masal Köşesi' }}
       />
       <Tab.Screen
         name="Kaydedilenler"
         component={KaydedilenlerScreen}
-        options={{ title: 'Kaydedilenler' }}
+        options={{ title: 'Kitaplığım' }}
       />
     </Tab.Navigator>
   );

@@ -70,7 +70,7 @@ export default function ListScreen({ navigation }) {
   if (yukleniyor) {
     return (
       <View style={styles.merkezKutu}>
-        <ActivityIndicator size="large" color="#2563EB" />
+        <ActivityIndicator size="large" color="#a84e8d" />
         <Text style={styles.bilgiMetni}>Sesli kitaplar yükleniyor...</Text>
       </View>
     );
@@ -117,7 +117,7 @@ export default function ListScreen({ navigation }) {
         <TextInput
           style={styles.aramaInput}
           placeholder="Kitap veya yazar ara..."
-          placeholderTextColor="#94A3B8"
+          placeholderTextColor="#a84e8d"
           value={aramaMetni}
           onChangeText={setAramaMetni}
         />
@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
   bilgiMetni: {
     marginTop: 12,
     fontSize: 15,
-    color: '#475569',
+    color: '#2563EB',
   },
   hataMetni: {
     fontSize: 16,
@@ -228,8 +228,8 @@ const styles = StyleSheet.create({
     borderColor: '#CBD5E1',
   },
   aktifCip: {
-    backgroundColor: '#2563EB',
-    borderColor: '#2563EB',
+    backgroundColor: '#a84e8d',
+    borderColor: '#a84e8d',
   },
   cipMetin: {
     fontSize: 13,
@@ -279,7 +279,7 @@ const styles = StyleSheet.create({
   turEtiketi: {
     alignSelf: 'flex-start',
     fontSize: 11,
-    color: '#2563EB',
+    color: '#a84e8d',
     backgroundColor: '#EFF6FF',
     paddingHorizontal: 8,
     paddingVertical: 2,

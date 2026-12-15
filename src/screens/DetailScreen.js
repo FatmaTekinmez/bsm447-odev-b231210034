@@ -149,7 +149,7 @@ export default function DetailScreen({ route }) {
             <Ionicons
               name={kayitliMi ? 'bookmark' : 'bookmark-outline'}
               size={20}
-              color="#FFFFFF"
+              color="#000000"
               style={{ marginRight: 8 }}
             />
             <Text style={styles.butonMetni}>
@@ -159,7 +159,7 @@ export default function DetailScreen({ route }) {
 
           {/* Apple Podcasts'ta Aç Düğmesi */}
           <TouchableOpacity style={styles.appleButton} onPress={baglantiyiAc}>
-            <Ionicons name="open-outline" size={20} color="#FFFFFF" style={{ marginRight: 8 }} />
+            <Ionicons name="open-outline" size={20} color="#0c0c0c" style={{ marginRight: 8 }} />
             <Text style={styles.butonMetni}>Apple Podcasts'ta aç</Text>
           </TouchableOpacity>
         </ScrollView>
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   bilgiKarti: {
-    backgroundColor: 'rgba(255, 255, 255, 0.92)',
+   // backgroundColor: 'rgba(255, 255, 255, 0.92)',
     borderRadius: 14,
     padding: 16,
     marginBottom: 16,
@@ -226,12 +226,12 @@ const styles = StyleSheet.create({
   },
   etiket: {
     fontSize: 15,
-    color: '#475569',
+    color: '#f4f6fa',
     fontWeight: '600',
   },
   deger: {
     fontSize: 15,
-    color: '#0F172A',
+    color: '#f3f5f9',
     fontWeight: 'bold',
   },
   ayrac: {
@@ -247,13 +247,13 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   ekleButton: {
-    backgroundColor: '#059669', // Yeşil: Kaydet
+    backgroundColor: '#27bf40', // Yeşil: Kaydet
   },
   cikarButton: {
     backgroundColor: '#DC2626', // Kırmızı: Kaydedilenlerden çıkar
   },
   appleButton: {
-    backgroundColor: '#2563EB',
+    backgroundColor: '#f9fbff',
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
@@ -261,7 +261,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   butonMetni: {
-    color: '#FFFFFF',
+    color: '#0c0c0c',
     fontSize: 16,
     fontWeight: 'bold',
   },
