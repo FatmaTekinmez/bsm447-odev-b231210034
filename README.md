@@ -3,10 +3,10 @@
 **Ders:** BSM 447 – Mobil Uygulama Geliştirme  
 **Öğrenci:** Fatma Tekinmez  
 **Öğrenci No:** b231210034  
-**GitHub Deposu:** https://github.com/FatmaTekinmez/bsm447-odev-b231210034.git
-**Uygulama Adı:** Masal Köşesi
-**Konu ve Varyant:** K27: Podcast ve Sesli Kitap  iTunes Search • d) Çocuk sesli kitapları
-**Ek Görev:** 5) Yükleniyor ve hata ekranı
+**GitHub Deposu:** https://github.com/FatmaTekinmez/bsm447-odev-b231210034.git  
+**Uygulama Adı:** Masal Köşesi  
+**Konu ve Varyant:** K27: Podcast ve Sesli Kitap  iTunes Search • d) Çocuk sesli kitapları  
+**Ek Görev:** 5) Yükleniyor ve hata ekranı  
 ---
 
 ## 1. Proje Hakkında
